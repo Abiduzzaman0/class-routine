@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Class Routine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg1:#cfe8ff;--bg2:#f4faff;--card:rgba(255,255,255,.62);--bd:rgba(255,255,255,.8);--tx:#12304d;--mu:#5a7894;--ac:#2f80ed;--sh:0 8px 30px rgba(47,128,237,.15);--in:rgba(255,255,255,.8);--cl:rgba(255,255,255,.85)}
+:root[data-theme=dark]{--bg1:#0b1730;--bg2:#16264a;--card:rgba(22,38,74,.62);--bd:rgba(120,160,255,.18);--tx:#e6efff;--mu:#97aed4;--sh:0 8px 30px rgba(0,0,0,.35);--in:rgba(10,20,45,.7);--cl:rgba(120,150,220,.16)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:linear-gradient(180deg,var(--bg1),var(--bg2));transition:background .4s}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.cl{position:absolute;left:100%;width:220px;height:60px;border-radius:60px;background:var(--cl);filter:blur(1px);animation:drift linear infinite;will-change:transform}
+.cl:before,.cl:after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cl:before{width:90px;height:90px;top:-40px;left:30px}.cl:after{width:70px;height:70px;top:-28px;left:100px}
+@keyframes drift{to{transform:translateX(calc(-100vw - 600px))}}
+@media(prefers-reduced-motion:reduce){.cl,.dot,.bd,.bd svg{animation:none}}
+.bt{position:relative;z-index:1;text-align:center;font-size:13px;font-weight:600;padding:10px 14px 0;color:var(--mu);font-variant-numeric:tabular-nums}
+#app{position:relative;z-index:1;width:100%;max-width:1100px;margin:0 auto;padding:14px}
+.cf{position:relative;z-index:1;margin-top:auto;text-align:center;padding:14px 14px 18px;color:var(--mu);opacity:.85;font-size:12px;letter-spacing:.2px}.cf .ht{color:#e0607e;margin:0 3px}.cf .sg{display:block;font-family:'Mrs Saint Delafield','Segoe Script','Brush Script MT',cursive;font-size:30px;line-height:1;margin-top:2px;color:var(--mu);transform:rotate(-2deg)}
+.glass{background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:18px;margin-bottom:14px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+.top b{font-size:15px}.top small{color:var(--mu);display:block}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;overflow-x:auto}
+button,select,input{font:inherit;color:var(--tx)}
+button{border:0;border-radius:12px;padding:8px 13px;background:transparent;cursor:pointer;transition:.2s}
+button:hover{background:var(--in)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.on,button.pri{background:var(--ac);color:#fff}button.dng{color:#d33}
+input,select{width:100%;padding:9px 11px;border-radius:11px;border:1px solid var(--bd);background:var(--in)}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+h1,h2,h3{margin:0 0 8px}h2{font-size:18px}
+.clock{font-size:clamp(28px,6vw,46px);font-weight:800;letter-spacing:-1px}
+.live{border-radius:24px;padding:22px;color:#fff;margin-bottom:14px;box-shadow:var(--sh)}
+.live.live-on{background:linear-gradient(135deg,#10b981,#0e9f6e 60%,#0b7d63)}
+.live.up{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.live.off{background:linear-gradient(135deg,#94a3b8,#64748b)}
+.live h1{font-size:clamp(30px,7vw,52px);letter-spacing:-1px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#fff;margin-right:8px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(1.4)}}
+.big{font-size:clamp(22px,5vw,34px);font-weight:800;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.3);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.tl{display:flex;gap:10px;padding:10px;border-radius:14px;margin-bottom:8px;border-left:5px solid var(--c);background:var(--in)}
+.tl.now{box-shadow:0 0 0 2px #10b981}.tl.past{opacity:.55}.tl small{color:var(--mu)}
+.wrap{overflow-x:auto}table{border-collapse:separate;border-spacing:4px;width:100%;min-width:760px}
+th{font-size:12px;color:var(--mu);font-weight:600}td.c{border-radius:12px;padding:8px;font-size:13px;background:color-mix(in srgb,var(--c) 22%,transparent);border-left:4px solid var(--c)}
+td.c small{display:block;color:var(--mu)}td.c.now{outline:2px solid #10b981}td.dim{opacity:.25}
+td.d{font-weight:800;white-space:nowrap}tr.today td.d{color:var(--ac)}
+.chip{display:inline-block;padding:6px 12px;border-radius:20px;margin:0 4px 6px 0;background:var(--in)}.chip.on{background:var(--ac);color:#fff}
+.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:1;min-width:90px;background:var(--in);border-radius:14px;padding:10px}.stat b{font-size:22px;display:block}
+.row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}.row>span{flex:1;min-width:120px}
+.msg{padding:10px 12px;border-radius:12px;margin:8px 0;font-size:14px}.ok{background:#d1fae5;color:#065f46}.er{background:#fee2e2;color:#991b1b}
+.mod{position:fixed;inset:0;background:rgba(5,15,35,.5);display:grid;place-items:center;z-index:9;padding:14px}
+.mod .glass{width:min(440px,100%);max-height:90vh;overflow:auto;background:var(--bg2)}
+.empty{text-align:center;color:var(--mu);padding:22px}
+.login{max-width:400px;margin:8vh auto}
+[hidden]{display:none!important}td.ck,.tl[onclick]{cursor:pointer}.bk{color:#10b981;margin-right:5px;vertical-align:-3px;animation:bkp 1.8s ease-in-out infinite}.live .bk{color:#fff;width:26px;height:26px;vertical-align:-4px}@keyframes bkp{50%{transform:translateY(-1px) scale(1.15)}}@media(prefers-reduced-motion:reduce){.bk{animation:none}}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:900px){.tri{grid-template-columns:1fr}}.bd{position:absolute;left:100%;color:var(--tx);opacity:.5;animation:fly linear infinite;will-change:transform}.bd svg{display:block;animation:flap .45s ease-in-out infinite alternate}@keyframes fly{to{transform:translateX(calc(-100vw - 160px))}}@keyframes flap{to{transform:scaleY(.35)}}
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:var(--in)}.ph{width:84px;height:84px;border-radius:20px;overflow:hidden;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800;flex:none}.ph img{width:100%;height:100%;object-fit:cover}td.c.cx{background:rgba(239,68,68,.18);border-left-color:#ef4444;text-decoration:line-through}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg2);padding:10px 16px;border-radius:14px;z-index:10}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="cl" style="top:8%;animation-duration:70s"></div><div class="cl" style="top:28%;animation-duration:110s;animation-delay:-40s;transform:scale(1.4)"></div><div class="cl" style="top:55%;animation-duration:90s;animation-delay:-70s"></div><div class="cl" style="top:78%;animation-duration:130s;animation-delay:-20s;transform:scale(1.2)"></div></div>
+<div id="bt" class="bt" aria-live="off"></div>
+<div id="app"></div>
+<footer class="cf">created <span class="ht" aria-hidden="true">♥</span> by Abiduzzaman Nabil<span class="sg">Abiduzzaman Nabil</span></footer>
+<body>
+<div class="sky" aria-hidden="true"><div class="cl" style="top:8%;animation-duration:70s"></div><div class="cl" style="top:28%;animation-duration:110s;animation-delay:-40s;transform:scale(1.4)"></div><div class="cl" style="top:55%;animation-duration:90s;animation-delay:-70s"></div><div class="cl" style="top:78%;animation-duration:130s;animation-delay:-20s;transform:scale(1.2)"></div></div>
+<div id="bt" class="bt" aria-live="off"></div>
+<div id="app"></div>
+<footer class="cf">created <span class="ht" aria-hidden="true">♥</span> by Abiduzzaman Nabil<span class="sg">Abiduzzaman Nabil</span></footer>
+<script>
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],K='cst_routine_v1',COL=['#2f80ed','#10b981','#f59e0b','#ec4899','#8b5cf6','#ef4444','#14b8a6','#f97316'];
+const mem={};const st={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+let S,me=null,tab='dash',dayF=-1,q='',toast='';
+const E=(d,p,n,s,r)=>({id:crypto.randomUUID(),day:d,p,n,subject:s,teacher:'',room:r,on:true});
+function seed(){return{set:{inst:'Barisal Polytechnic Institute',dept:'Computer Science & Technology (CST)',sem:'4th Semester',sec:'A2',sess:'2025-26',ac:'#2f80ed'},
+periods:[['13:00','13:40'],['13:40','14:20'],['14:20','15:00'],['15:00','15:40'],['15:40','16:20'],['16:20','17:00'],['17:00','17:40']],
+entries:[E(0,1,1,'D.E-2','Room 338'),E(0,2,1,'B.C','Room 338'),E(0,3,1,'E.S','Room 338'),E(0,4,1,'D.S.A','Room 239'),E(0,5,3,'Web.Dev-1','CMT LAB-3'),
+E(1,1,1,'C.P.I','Room 338'),E(1,2,3,'Java','CMT LAB-2'),E(1,5,3,'E.S','Room 338'),
+E(2,1,1,'Java','Room 338'),E(2,2,1,'E.S','Room 338'),E(2,3,1,'D.E-2','Room 338'),E(2,4,1,'C.P.I','Room 338'),E(2,5,3,'D.S.A','CMT LAB-4'),
+E(3,1,3,'Web.Dev-1','CMT LAB-3'),E(3,4,1,'D.S.A','Room 338'),E(3,5,3,'C.P.I','CMT LAB-2'),
+E(4,1,1,'Java','Room 338'),E(4,2,1,'C.P.I','Room 338'),E(4,3,1,'B.C','Room 338'),E(4,4,1,'Web.Dev-1','Room 338'),E(4,5,3,'D.E-2','AV-2')],
+holidays:[],log:[]}}
+function load(){try{S=JSON.parse(st.get(K))}catch(e){S=null}if(!S){S=seed();save(true)}S.teachers=S.teachers||[];}
+function save(quiet){st.set(K,JSON.stringify(S))}
+function logA(t){S.log.unshift({t:Date.now(),u:me?me.username:'system',a:t});S.log=S.log.slice(0,80)}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tm=s=>{const[a,b]=s.split(':');return a*3600+b*60};
+const f12=s=>{let h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h%12||12)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM')};
+const hms=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+'h ':'')+String(m).padStart(2,'0')+'m '+String(s%60).padStart(2,'0')+'s'};
+const ord=n=>n+(['th','st','nd','rd'][n>3?0:n]||'th');
+const BOOK='<svg class="bk" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Class running"><path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v13c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6v13"/></svg>';
+const PAL=['#2563eb','#16a34a','#f59e0b','#ec4899','#8b5cf6','#ef4444','#06b6d4','#f97316','#84cc16','#d946ef','#0d9488','#64748b'];
+const col=s=>{S.colors=S.colors||{};if(!S.colors[s]){const used=Object.values(S.colors);S.colors[s]=PAL.find(c=>!used.includes(c))||PAL[Object.keys(S.colors).length%PAL.length];save()}return S.colors[s]};
+const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function now(){const p={};fmt.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);const date=Date.UTC(+p.year,p.month-1,+p.day);return{sec:p.hour*3600+p.minute*60+ +p.second,wd:new Date(date).getUTCDay(),date,key:new Date(date).toISOString().slice(0,10)}}
+function plus(n,i){const d=n.date+i*864e5;return{wd:new Date(d).getUTCDay(),key:new Date(d).toISOString().slice(0,10),date:d}}
+const hol=k=>S.holidays.find(h=>h.d===k);
+const offDay=d=>d.wd>=5||hol(d.key);
+function sess(wd,key){const out=[];S.entries.filter(e=>e.day===wd).sort((a,b)=>a.p-b.p).forEach(e0=>{const e={...e0,on:e0.on&&!(e0.cx||[]).includes(key),today:(e0.cx||[]).includes(key),over:(e0.ov||[]).includes(key)};const l=out[out.length-1];if(l&&l.subject===e.subject&&l.room===e.room&&l.teacher===e.teacher&&l.p+l.n===e.p&&l.on===e.on&&l.over===e.over)l.n+=e.n;else out.push({...e})});
+return out.map(x=>({...x,s:tm(S.periods[x.p-1][0]),e:tm(S.periods[Math.min(x.p+x.n-2,6)][1])}))}
+function status(){const n=now();if(!offDay(n)){const ss=sess(n.wd,n.key),cur=ss.find(x=>x.on&&!x.over&&n.sec>=x.s&&n.sec<x.e);if(cur)return{k:'live',cur,n};const nx=ss.find(x=>x.on&&x.s>n.sec);if(nx){const w=nx.s-n.sec;return{k:w<=1800?'up':'off',nx,wait:w,nd:0,n}}}
+for(let i=1;i<=14;i++){const d=plus(n,i);if(offDay(d))continue;const ss=sess(d.wd,d.key).filter(x=>x.on);if(ss.length)return{k:'off',nx:ss[0],wait:i*86400+ss[0].s-n.sec,nd:i,d,n}}return{k:'off',n}}
+function say(t){toast=t;draw();setTimeout(()=>{toast='';draw()},2200)}
+function liveHTML(){const s=status(),n=s.n;let h='';
+if(s.k==='live'){const c=s.cur,left=c.e-n.sec,pr=(n.sec-c.s)/(c.e-c.s)*100;
+h=`<div class="live live-on"><h1><span class="dot"></span>${BOOK}✓ LIVE NOW</h1><div class="big">${esc(c.subject)}</div><p>${av(c.teacher)}${esc(c.teacher||'Teacher not set')} · ${esc(c.room)} · ${c.n>1?ord(c.p)+'–'+ord(c.p+c.n-1)+' periods':ord(c.p)+' period'} · ${f12(c.s)} – ${f12(c.e)}</p><div class="big">${hms(left)} left</div><div class="bar"><i style="width:${pr}%"></i></div></div>`}
+else{const x=s.nx,hl=hol(n.key),lab=s.k==='up'?'UPCOMING':'OFF CLASS';
+h=`<div class="live ${s.k}"><h1>${s.k==='up'?'🔵 ':'⚪ '}${lab}</h1><p>${hl?'Holiday: '+esc(hl.l):n.wd>=5?'Weekend':'No class right now'}</p>${x?`<p>Next: <b>${esc(x.subject)}</b> · ${esc(x.room)} · ${s.nd===0?'today':s.nd===1?'tomorrow':DAYS[s.d.wd]} at ${f12(x.s)}</p><div class="big">Starts in ${s.wait>86400?Math.floor(s.wait/86400)+'d ':''}${hms(s.wait%86400===0&&s.wait?86400:s.wait%86400)}</div>`:'<p>No upcoming classes are scheduled.</p>'}</div>`}return h}
+function dash(){const n=now(),ss=offDay(n)?[]:sess(n.wd,n.key),all=S.entries.filter(e=>e.on),hrs=DAYS.slice(0,5).reduce((a,_,i)=>a+sess(i).reduce((b,x)=>b+x.n,0),0);
+const subs=new Set(all.map(e=>e.subject)).size;
+return`<div class="glass"><div id="clk" class="clock"></div><div style="color:var(--mu)">${DAYS[n.wd]} · Barishal</div></div><div id="live">${liveHTML()}</div>
+<div class="grid2"><div class="glass"><h2>Today's classes</h2>${ss.length?ss.map(x=>tlRow(x,n)).join(''):'<div class="empty">🌤️ No classes today. Enjoy the day off.</div>'}</div>
+<div class="glass"><h2>This week</h2><div class="stat"><div><b>${hrs}</b>periods</div><div><b>${subs}</b>subjects</div><div><b>${ss.length}</b>sessions today</div></div></div></div>${weekly()}${updates()}${insights()}`}
+function weekly(){const n=now(),st_=status();
+const rows=DAYS.slice(0,5).map((d,i)=>{if(dayF>=0&&dayF!==i)return'';let cells='',p=1;const ss=sess(i,wkey(i));
+while(p<=7){const x=ss.find(a=>a.p===p);if(x){const live=st_.k==='live'&&i===n.wd&&st_.cur.id===x.id,dim=q&&!(x.subject+x.room+x.teacher).toLowerCase().includes(q.toLowerCase());
+cells+=`<td class="c ${live?'now':''} ${dim?'dim':''} ${x.on?'':'cx'} ${me&&me.role==='admin'?'ck':''}" ${me&&me.role==='admin'?`onclick="clsMenu(${i},${x.p})"`:''} colspan="${x.n}" style="--c:${col(x.subject)}"><b>${live?BOOK+'✓ ':''}${esc(x.subject)}${x.on?'':x.today?' (cancelled today)':' (cancelled)'}${x.over?' (class over)':''}</b><small>${esc(x.room)}${x.teacher?' · '+esc(x.teacher):''}</small></td>`;p+=x.n}else{cells+='<td></td>';p++}}
+return`<tr class="${i===n.wd?'today':''}"><td class="d">${d}${i===n.wd?' •':''}</td>${cells}</tr>`}).join('');
+return`<div class="glass"><h2>Weekly routine</h2>${me&&me.role==='admin'?'<p style="color:var(--mu);margin:0 0 8px">Click a class to cancel or restore it.</p>':''}<div><button class="chip ${dayF<0?'on':''}" onclick="dayF=-1;draw()">All days</button>${DAYS.slice(0,5).map((d,i)=>`<button class="chip ${dayF===i?'on':''}" onclick="dayF=${i};draw()">${d.slice(0,3)}</button>`).join('')}</div>
+<input placeholder="Search subject, room or teacher" value="${esc(q)}" oninput="q=this.value;draw(true)" id="qs" style="max-width:340px;margin:6px 0 10px"><div class="wrap"><table><tr><th></th>${S.periods.map((p,i)=>`<th>${ord(i+1)}<br>${f12(tm(p[0]))}</th>`).join('')}</tr>${rows||''}</table></div></div>`}
+function profile(){return`<div class="glass"><h2>Profile</h2><p><b>${esc(me.name)}</b><br>@${esc(me.username)} ${me.email?'· '+esc(me.email):''}<br>Role: ${me.role}</p><p>${esc(S.set.inst)}<br>${esc(S.set.dept)} · ${esc(S.set.sem)} · Section ${esc(S.set.sec)} · Session ${esc(S.set.sess)}</p><button class="pri" onclick="chPw()">Change password</button></div>`}
+function chPw(){modal('Change password',[{k:'o',l:'Current password',t:'password'},{k:'n',l:'New password (8+ characters)',t:'password'}],async v=>{if(me.h!==await hash(v.o,me.salt))return'Current password is wrong.';if(v.n.length<8)return'New password must be at least 8 characters.';me.h=await hash(v.n,me.salt);S.users=S.users.map(u=>u.id===me.id?me:u);logA('Changed own password');save();say('Password changed.')})}
+function around(k){const n=now(),out=[];for(let i=0;out.length<4&&i<=14;i++){const d=plus(n,k*i);if(offDay(d))continue;let ss=sess(d.wd,d.key).filter(x=>x.on);if(i===0)ss=ss.filter(x=>k>0?x.s>n.sec:x.e<=n.sec);if(k<0)ss.reverse();ss.forEach(x=>out.length<4&&out.push({x,i,d}))}return out}
+const lbl=(i,k,d)=>i===0?'Today':i===1?(k>0?'Tomorrow':'Yesterday'):DAYS[d.wd];
+function list(k){const a=around(k);return a.length?a.map(o=>`<div class="tl" style="--c:${col(o.x.subject)}"><div><b>${esc(o.x.subject)}</b><br><small>${lbl(o.i,k,o.d)} · ${esc(o.x.room)} · ${f12(o.x.s)} – ${f12(o.x.e)}</small></div></div>`).join(''):'<div class="empty">Nothing to show yet.</div>'}
+function insights(){const per=DAYS.slice(0,5).map((_,i)=>sess(i).reduce((a,x)=>a+x.n,0)),mx=Math.max(1,...per),n=now();
+return`<div class="grid2"><div class="glass"><h2>Upcoming classes</h2>${list(1)}</div><div class="glass"><h2>Previous classes</h2>${list(-1)}</div></div><div class="glass"><h2>Periods per day</h2>${per.map((c,i)=>`<div class="row" style="border:0;padding:4px 0"><span style="flex:0 0 90px;min-width:90px;${i===n.wd?'font-weight:800;color:var(--ac)':''}">${DAYS[i]}</span><div style="flex:1;height:14px;border-radius:8px;background:var(--in)"><i style="display:block;height:100%;width:${c/mx*100}%;border-radius:8px;background:var(--ac)"></i></div><b>${c}</b></div>`).join('')}</div>`}
+function subjects(){const m={};S.entries.filter(e=>e.on).forEach(e=>{const s=m[e.subject]||(m[e.subject]={n:0,d:new Set(),r:new Set(),t:new Set()});s.n+=e.n;s.d.add(DAYS[e.day].slice(0,3));s.r.add(e.room);if(e.teacher)s.t.add(e.teacher)});
+const k=Object.keys(m).sort();return`<div class="glass"><h2>Subjects</h2><p style="color:var(--mu)">${k.length} subjects · ${esc(S.set.sem)} · Section ${esc(S.set.sec)} · Session ${esc(S.set.sess)}</p></div><div class="grid2">${k.length?k.map(s=>`<div class="glass" style="border-left:6px solid ${col(s)}"><h2>${esc(s)}</h2><div class="stat"><div><b>${m[s].n}</b>periods a week</div><div><b>${m[s].d.size}</b>days</div></div><p><b>Days:</b> ${[...m[s].d].join(', ')}<br><b>Rooms:</b> ${[...m[s].r].map(esc).join(', ')}<br><b>Teacher:</b> ${m[s].t.size?[...m[s].t].map(esc).join(', '):'Not set'}</p></div>`).join(''):'<div class="glass empty">No subjects yet. An admin can add classes in Routine.</div>'}</div>`}
+const foot=()=>`<p style="text-align:center;color:var(--mu);font-size:12px;padding:8px">${esc(S.set.inst)} · ${esc(S.set.dept)} · Times shown in Barishal time</p>`;
+const av=n=>{const t=S.teachers.find(x=>x.name===n);return t&&t.photo?`<img class="av" src="${esc(t.photo)}" alt="">`:''};
+function tlRow(x,n){const b=!x.on?['🔴','Cancelled','#ef4444']:n.sec>=x.e||x.over?['⚪','Completed','#94a3b8']:n.sec>=x.s?['✅','Running','#10b981']:['🟡','Upcoming','#f59e0b'];
+return`<div ${me&&me.role==='admin'?`onclick="clsMenu(${x.day},${x.p})"`:''} class="tl ${b[1]==='Completed'?'past':b[1]==='Running'?'now':''}" style="--c:${col(x.subject)}"><div style="flex:1">${av(x.teacher)}<b style="${x.on?'':'text-decoration:line-through'}">${esc(x.subject)}</b><br><small>${esc(x.room)} · ${esc(x.teacher||'Teacher not set')} · ${f12(x.s)} – ${f12(x.e)}</small></div><b style="color:${b[2]};white-space:nowrap">${b[0]} ${b[1]}</b></div>`}
+function birds(){const sky=document.querySelector('.sky');[[10,34,0,1],[22,48,-16,.8],[40,40,-28,1.2],[62,56,-9,.7],[76,38,-22,.9]].forEach(a=>{const d=document.createElement('div');d.className='bd';d.style.cssText=`top:${a[0]}%;animation-duration:${a[1]}s;animation-delay:${a[2]}s`;d.innerHTML=`<svg viewBox="0 0 24 10" width="${24*a[3]}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 8Q6 0 12 6Q18 0 23 8"/></svg>`;sky.appendChild(d)})}
+function updates(){const c=S.entries.filter(e=>!e.on);return`<div class="glass"><h2>Class updates</h2>${c.length?c.map(e=>`<div class="row"><span>🔴 <b>${esc(e.subject)}</b> is cancelled<br><small>${DAYS[e.day]} · ${ord(e.p)} period · ${esc(e.room)}</small></span></div>`).join(''):'<div class="empty">No cancelled classes. Everything is running as scheduled.</div>'}</div>`}
+const wkey=i=>{const n=now();return new Date(n.date+(i-n.wd)*864e5).toISOString().slice(0,10)};
+function logA(){}
+function theme(){const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';st.set(K+'_th',d.dataset.theme);draw()}
+function draw(keep){if(keep===true&&document.activeElement?.id==='qs'){const w=document.querySelector('.wrap');if(w){const t=document.createElement('div');t.innerHTML=weekly();w.parentElement.replaceWith(t.firstChild);const i=document.getElementById('qs');i.focus();i.setSelectionRange(i.value.length,i.value.length);return}}
+document.documentElement.style.setProperty('--ac',S.set.ac);const app=document.getElementById('app');
+const tabs=[['dash','Dashboard'],['sub','Subjects']];
+const body={dash,sub:subjects}[tab]();
+app.innerHTML=`<div class="glass top"><div><b>${esc(S.set.inst)}</b><small>${esc(S.set.dept)} · ${esc(S.set.sem)} · Sec ${esc(S.set.sec)}</small></div><div class="nav">${tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';draw()">${t[1]}</button>`).join('')}<button onclick="theme()" aria-label="Toggle dark mode">🌓</button></div></div>${body}${foot()}`;tick()}
+function tick(){const n=now(),c=document.getElementById('clk');if(c){const d=new Date().toLocaleString('en-GB',{timeZone:'Asia/Dhaka',day:'numeric',month:'long',year:'numeric'});c.textContent=f12(n.sec).replace(' ',':'+String(n.sec%60).padStart(2,'0')+' ')+' · '+d}
+const l=document.getElementById('live');if(l){l.innerHTML=liveHTML()}}
+function btick(){document.getElementById('bt').textContent='🕒 Barishal time: '+new Date().toLocaleString('en-GB',{timeZone:'Asia/Dhaka',weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).replace(',',' ·').replace(/, (?=\d{1,2}:)/,' · ')}
+function boot(){btick();setInterval(btick,1000);birds();load();document.documentElement.dataset.theme=st.get(K+'_th')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');draw();setInterval(tick,1000)}
+boot();
+</script>
+</body>
+</html>
